@@ -1,0 +1,16 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY=${ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com
+      - aws ecr get-login-password --region ${AWS_DEFAULT_REGION} | docker login --username AWS --password-stdin ${REGISTRY}
+  build:
+    commands:
+      - docker build -t ${REGISTRY}/user-service:latest services/user-service
+      - docker push ${REGISTRY}/user-service:latest
+      - docker build -t ${REGISTRY}/task-service:latest services/task-service
+      - docker push ${REGISTRY}/task-service:latest
+      - docker build -t ${REGISTRY}/api-gateway:latest services/api-gateway
+      - docker push ${REGISTRY}/api-gateway:latest
