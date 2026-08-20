@@ -1,0 +1,14 @@
+---
+# ConfigMap for application configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  log_level: "INFO"
+  user_service_url: "http://user-service:8001"
+  task_service_url: "http://task-service:8002"
+  environment: "production"
+  app_name: "microservices"
+  version: "1.0.0"
