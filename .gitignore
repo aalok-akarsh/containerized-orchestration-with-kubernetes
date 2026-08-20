@@ -114,3 +114,7 @@ __pycache__/
 venv/
 env/
 ENV/
+
+# Temporary AWS files
+.tmp-*
+C:Usersalokp/

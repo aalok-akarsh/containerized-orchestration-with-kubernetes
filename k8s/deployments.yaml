@@ -30,7 +30,7 @@ spec:
       serviceAccountName: user-service
       containers:
       - name: user-service
-        image: user-service:latest
+        image: 259361437741.dkr.ecr.us-east-1.amazonaws.com/user-service:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 8001
@@ -109,7 +109,7 @@ spec:
       serviceAccountName: task-service
       containers:
       - name: task-service
-        image: task-service:latest
+        image: 259361437741.dkr.ecr.us-east-1.amazonaws.com/task-service:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 8002
@@ -188,7 +188,7 @@ spec:
       serviceAccountName: api-gateway
       containers:
       - name: api-gateway
-        image: api-gateway:latest
+        image: 259361437741.dkr.ecr.us-east-1.amazonaws.com/api-gateway:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 8000

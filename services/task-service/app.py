@@ -91,7 +91,7 @@ app = FastAPI(title="Task Service", version="1.0.0")
 # Security Middleware
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "*.example.com", "api-gateway"]
+    allowed_hosts=["*"]
 )
 
 # CORS Configuration
@@ -238,6 +238,6 @@ async def get_user_tasks(user_id: int, skip: int = 0, limit: int = 10, db: Sessi
 
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.getenv("TASK_SERVICE_PORT", 8002))
+    port = int(os.getenv("APP_PORT", "8002"))
     workers = int(os.getenv("TASK_SERVICE_WORKERS", 4))
     uvicorn.run("app:app", host="0.0.0.0", port=port, workers=workers, log_level="info")

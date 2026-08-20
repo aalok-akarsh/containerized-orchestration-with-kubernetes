@@ -35,7 +35,7 @@ app = FastAPI(title="API Gateway", version="1.0.0")
 # Security Middleware
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "*.example.com"]
+    allowed_hosts=["*"]
 )
 
 # CORS Configuration
@@ -282,6 +282,6 @@ async def get_user_tasks(user_id: int, skip: int = 0, limit: int = 10):
 
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.getenv("API_GATEWAY_PORT", 8000))
+    port = int(os.getenv("APP_PORT", "8000"))
     workers = int(os.getenv("API_GATEWAY_WORKERS", 4))
     uvicorn.run("app:app", host="0.0.0.0", port=port, workers=workers, log_level="info")
